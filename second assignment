@@ -1,0 +1,59 @@
+Assignment 2: CPU vs. GPU vs. TPU vs. NPU
+1. Overview
+Modern computing systems rely on specialized processor architectures to balance general-purpose flexibility, high-throughput parallel computation, and energy-efficient artificial intelligence (AI) workloads. While CPUs act as the versatile control center of a system, GPUs, TPUs, and NPUs are designed to accelerate specific mathematical operations—especially matrix and tensor computations—at scale.
+
+2. Processor Architectures Explained
+Central Processing Unit (CPU)
+Design Philosophy: Low-latency, sequential, and general-purpose execution with a small number of powerful cores, large caches, and complex control/branch-prediction logic.
+
+Best For: Operating systems, file systems, database transactions, complex conditional logic, general application code, and orchestrating other hardware components.
+
+Strengths: High single-thread performance, broad compatibility, flexible task scheduling.
+
+Limitations: Limited massive parallelism compared to accelerators; lower throughput per watt on dense matrix workloads.
+
+Graphics Processing Unit (GPU)
+Design Philosophy: High-throughput, massively parallel architecture containing thousands of smaller cores optimized to execute similar instructions across large data sets simultaneously.
+
+Best For: 3D rendering, video encoding/decoding, scientific simulations, and deep learning training and inference.
+
+Strengths: Very high memory bandwidth and parallel compute throughput; mature software ecosystems (e.g., CUDA, Vulkan, OpenCL).
+
+Limitations: Higher power draw under heavy load; less efficient on highly branching, sequential code.
+
+Tensor Processing Unit (TPU)
+Design Philosophy: Domain-specific ASIC (Application-Specific Integrated Circuit) built around systolic arrays specifically for dense matrix multiplication and tensor operations used in neural networks.
+
+Best For: Large-scale neural network training and high-throughput inference, particularly transformer and deep learning models.
+
+Strengths: High compute density and throughput for matrix/tensor math; strong performance-per-watt on large batch AI workloads.
+
+Limitations: Narrower general-purpose capability; tightly coupled to specific AI frameworks and cloud/accelerator ecosystems.
+
+Neural Processing Unit (NPU)
+Design Philosophy: Dedicated AI accelerator tailored for low-power, low-latency inference (and selective on-device AI tasks), often integrated directly into System-on-Chips (SoCs) for mobile, edge, and PC devices.
+
+Best For: On-device AI features such as voice assistants, real-time camera/image processing, live translation, and background AI assistants without relying on cloud round-trips.
+
+Strengths: High energy efficiency (tops per watt) and low latency for edge/client inference; frees up the CPU and GPU.
+
+Limitations: Generally less suited for massive frontier model training than data-center GPUs/TPUs; capabilities vary widely across tiers.
+
+3. Side-by-Side Comparison
+Feature	CPU	GPU	TPU	NPU
+Primary Role	General-purpose control & logic	Parallel graphics & compute	Matrix/tensor AI acceleration	Low-power AI / edge inference
+Core Structure	Fewer, complex, high-clock cores	Many streamlined parallel cores	Systolic array / tensor units	Specialized AI / MAC engines
+Latency vs. Throughput	Low latency, moderate throughput	High throughput, moderate latency	Very high AI throughput	Low latency, high efficiency
+Typical Power Profile	Moderate to high	High (especially data center/gaming)	High (data center scale)	Low to moderate (edge/mobile/PC)
+Primary Use Cases	OS, apps, branching logic, I/O	Rendering, gaming, DL training/inference	Large-scale ML/DL training & inference	On-device vision, audio, assistants
+4. Choosing the Right Processor
+Choose a CPU when running general software, handling unpredictable control flow, managing system resources, or executing tasks that don't benefit from heavy parallelism.
+
+Choose a GPU when you need versatile parallel computing—spanning graphics, simulation, and both training and running AI models.
+
+Choose a TPU when scaling up heavy matrix-heavy deep learning workloads where specialized tensor throughput and efficiency are priorities.
+
+Choose an NPU when running AI models locally on laptops, phones, or edge devices where battery life, heat, and low latency matter most.
+
+5. Conclusion
+CPUs, GPUs, TPUs, and NPUs are complementary rather than mutually exclusive. In real-world systems, they work together: the CPU coordinates tasks and runs general logic, while GPUs, TPUs, and NPUs accelerate parallel and AI workloads according to scale, latency, and power constraints.
